@@ -1112,9 +1112,6 @@ odm/etc/disp0/mdss_dsi_m3_38_0c_0a_dsc_cmd/mi_gc_2.txt
 odm/etc/disp0/mdss_dsi_m3_38_0c_0a_dsc_cmd/mi_gc_3.txt
 odm/etc/df_default.xml
 
-# eUICC - from lynx-user 14 UQ1A.240105.004
-product/priv-app/EuiccGoogle/EuiccGoogle.apk|29f8c2d4301cc1c0c023dd1c205cfdec5bfc73aa;PRESIGNED
-
 # Fingerprint
 odm/lib64/hw/fingerprint.goodix_fod.so:odm/lib64/hw/fingerprint.goodix_fod.default.so;FIX_SONAME
 odm/lib64/libgf_hal.so
@@ -1218,6 +1215,31 @@ odm/etc/thermal-phone.conf
 odm/etc/thermal-tgame.conf
 odm/etc/thermal-video.conf
 odm/etc/thermal-videochat.conf
+odm/etc/thermal-4k-newcharger.conf
+odm/etc/thermal-abnormal-newcharger.conf
+odm/etc/thermal-arvr-newcharger.conf
+odm/etc/thermal-camera-newcharger.conf
+odm/etc/thermal-cclassvideo-newcharger.conf
+odm/etc/thermal-cgame-newcharger.conf
+odm/etc/thermal-class0-newcharger.conf
+odm/etc/thermal-dolbyvision-newcharger.conf
+odm/etc/thermal-hp-mgame-newcharger.conf
+odm/etc/thermal-hp-normal-newcharger.conf
+odm/etc/thermal-huanji-newcharger.conf
+odm/etc/thermal-mgame-newcharger.conf
+odm/etc/thermal-navigation-newcharger.conf
+odm/etc/thermal-nolimits-newcharger.conf
+odm/etc/thermal-normal-newcharger.conf
+odm/etc/thermal-odm-map.conf
+odm/etc/thermal-per-cclassvideo-newcharger.conf
+odm/etc/thermal-per-cgame-newcharger.conf
+odm/etc/thermal-per-class0-newcharger.conf
+odm/etc/thermal-per-normal-newcharger.conf
+odm/etc/thermal-per-video-newcharger.conf
+odm/etc/thermal-phone-newcharger.conf
+odm/etc/thermal-tgame-newcharger.conf
+odm/etc/thermal-video-newcharger.conf
+odm/etc/thermal-videochat-newcharger.conf
 vendor/etc/thermal-engine.conf
 vendor/etc/thermal-map.conf
 vendor/etc/thermald-devices.conf
