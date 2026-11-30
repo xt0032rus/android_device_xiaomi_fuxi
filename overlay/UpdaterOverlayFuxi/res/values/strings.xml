@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="updater_server_url" translatable="false">https://raw.githubusercontent.com/xt0032rus/pixelos-ota/inf/API/updater/{device}.json</string>
-    <string name="changelog_url" translatable="false">https://raw.githubusercontent.com/xt0032rus/pixelos-ota/inf/API/updater/changelogs/{device}.md</string>
-</resources>
