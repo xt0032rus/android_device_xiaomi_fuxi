@@ -496,4 +496,7 @@
     <string name="config_oemFastChargerStatusPath" translatable="false">/sys/class/qcom-battery/quick_charge_type</string>
     <string name="config_oemFastChargerStatusPath2" translatable="false"></string>
     <string name="config_oemFastChargerStatusValue" translatable="false">4</string>
+
+     <!-- Refresh rate to lock to in the low brightness zone defined above, to avoid gamma mismatch flicker on 60/120 Hz switches. -->
+    <integer name="config_defaultRefreshRateInZone">120</integer>
 </resources>
