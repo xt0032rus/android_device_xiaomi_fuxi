@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.infinity.updater.overlay.myron">
+    <overlay android:isStatic="true"
+        android:priority="999"
+        android:targetPackage="com.infinity.updater" />
+    <application android:hasCode="false" android:label="Myron unofficial OTA" />
+</manifest>

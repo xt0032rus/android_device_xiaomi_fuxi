@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: Apache-2.0
+
+runtime_resource_overlay {
+    name: "UpdaterFuxiGAppsOverlay",
+    device_specific: true,
+    manifest: "AndroidManifest.xml",
+    resource_dirs: ["gapps/res"],
+}
+
+runtime_resource_overlay {
+    name: "UpdaterFuxiVanillaOverlay",
+    device_specific: true,
+    manifest: "AndroidManifest.xml",
+    resource_dirs: ["vanilla/res"],
+}

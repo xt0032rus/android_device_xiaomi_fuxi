@@ -37,7 +37,16 @@ TARGET_BOOT_ANIMATION_RES := 1080
 TARGET_DISABLE_EPPE := true
 
 INFINITY_MAINTAINER := xt0032rus
-WITH_GAPPS := true
+
+# Independent OTA feeds for the maintainer's unofficial builds.
+ifneq ($(INFINITY_BUILD_TYPE),OFFICIAL)
+ifeq ($(WITH_GAPPS),true)
+PRODUCT_PACKAGES += UpdaterFuxiGAppsOverlay
+else
+PRODUCT_PACKAGES += UpdaterFuxiVanillaOverlay
+endif
+endif
+WITH_GAPPS := false
 
 PRODUCT_VENDOR_PROPERTIES += ro.soc.manufacturer=Qualcomm
 
