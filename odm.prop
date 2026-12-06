@@ -3,7 +3,51 @@ bluetooth.device.default_name=Xiaomi 13
 
 # Display
 vendor.display.disable_3d_adaptive_tm=0
-persist.sys.miui_resolution=1080x2400
+persist.sys.miui_resolution=1080,2400,420
+
+# Haptics (stock OS3.0.310)
+ro.odm.mm.vibrator.sys_path=/sys/class/qcom-haptics
+ro.odm.mm.vibrator.device_type=agm
+ro.odm.mm.vibrator.resonant_frequency=175
+ro.vendor.mm.vibrator.sys_path=/sys/class/qcom-haptics
+sys.haptic.motor=linear
+sys.haptic.infinitelevel=true
+sys.haptic.dynamiceffect=true
+sys.haptic.dynamiceffect.richtap=true
+sys.haptic.down.weak=0
+sys.haptic.down.normal=2
+sys.haptic.down.strong=5
+sys.haptic.down=5,2
+sys.haptic.tap.normal=3,2
+sys.haptic.tap.light=5,2
+sys.haptic.flick=5,2
+sys.haptic.flick.light=7,2
+sys.haptic.switch=9,2
+sys.haptic.mesh.heavy=8,2
+sys.haptic.mesh.normal=5,2
+sys.haptic.mesh.light=5,1
+sys.haptic.long.press=0,1
+sys.haptic.popup.normal=6,2
+sys.haptic.popup.light=6,1
+sys.haptic.pickup=2,2
+sys.haptic.scroll.edge=7,0
+sys.haptic.trigger.drawer=2,0
+sys.haptic.hold=4,0
+sys.haptic.runin=13
+sys.haptic.intensityforkeyboard=true
+sys.haptic.device_type=agm
+
+# NFC
+ro.vendor.nfc.debounce_field_on=1
+ro.vendor.nfc.disable.i2c=false
+ro.vendor.nfc.dispatch_optim=1
+ro.vendor.nfc.field_on_debounce=500
+ro.vendor.nfc.mitouch=1
+ro.vendor.nfc.repair=1
+ro.vendor.nfc.secure_display_optim=1
+ro.vendor.nfc.wallet_fusion=1
+ro.vendor.se.chip.model=SN110T
+ro.vendor.se.info=17-673904
 
 # USB
 vendor.usb.product_string=Xiaomi 13

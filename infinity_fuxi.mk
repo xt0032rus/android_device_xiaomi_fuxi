@@ -6,6 +6,7 @@
 
 # Inherit common AOSP configurations
 $(call inherit-product, build/make/target/product/full_base_telephony.mk)
+ZYGOTE_FORCE_64 := true
 $(call inherit-product, build/make/target/product/core_64_bit.mk)
 
 # Official build & updater configuration
