@@ -46,7 +46,7 @@ else
 PRODUCT_PACKAGES += UpdaterFuxiVanillaOverlay
 endif
 endif
-WITH_GAPPS := false
+WITH_GAPPS := true
 
 PRODUCT_VENDOR_PROPERTIES += ro.soc.manufacturer=Qualcomm
 
