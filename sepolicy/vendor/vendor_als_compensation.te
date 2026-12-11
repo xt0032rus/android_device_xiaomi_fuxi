@@ -24,10 +24,20 @@ r_dir_file(vendor_als_compensation, vendor_sysfs_graphics)
 
 allow vendor_als_compensation mnt_vendor_file:dir search;
 allow vendor_als_compensation vendor_persist_sensors_file:dir rw_dir_perms;
-allow vendor_als_compensation vendor_persist_sensors_file:file rw_file_perms;
+allow vendor_als_compensation vendor_persist_sensors_file:file create_file_perms;
+
+# Sensor hub service state, as used by the stock sensor HAL
+allow vendor_als_compensation vendor_sysfs_slpi:dir search;
+allow vendor_als_compensation vendor_sysfs_slpi:file rw_file_perms;
+allow vendor_als_compensation vendor_sysfs_adsp_ssr:file w_file_perms;
+
+# CWB capture buffers
+allow vendor_als_compensation dmabuf_system_heap_device:chr_file r_file_perms;
+allow vendor_als_compensation vendor_dmabuf_system_heap_device:chr_file r_file_perms;
 
 allow vendor_als_compensation self:{ socket qipcrtr_socket } create_socket_perms;
 allowxperm vendor_als_compensation self:{ socket qipcrtr_socket } ioctl msm_sock_ipc_ioctls;
 
 set_prop(vendor_als_compensation, vendor_sensors_prop)
+get_prop(vendor_als_compensation, vendor_sensors_prop)
 get_prop(vendor_als_compensation, vendor_default_prop)
