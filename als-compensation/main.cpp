@@ -28,6 +28,13 @@ namespace {
 constexpr char kImplPath[] = "/odm/lib64/hw/vendor.xiaomi.sensor.citsensorservice@2.0-impl.so";
 constexpr char kDispFeaturePath[] = "/dev/mi_display/disp_feature";
 
+// MI_DISP_EVENT_FRAME_COMMIT, defined in the external display-drivers tree.
+// The generated userspace headers only track TARGET_KERNEL_SOURCE, so they
+// can lag behind the modules tree; keep this in sync with
+// kernel/xiaomi/sm8550-modules/qcom/opensource/display-drivers/include/uapi/
+// display/drm/mi_disp.h.
+constexpr uint32_t kFrameCommitEvent = 13;
+
 // Layout of the stock library, which is pinned by sha1 in proprietary-files.txt.
 // CitSensorService keeps its sp<algo> (the "Als" instance) here:
 constexpr size_t kServiceAlgoOffset = 0x30;
@@ -150,7 +157,7 @@ class FrameTrigger {
         if (enable == mFrameEvents) {
             return;
         }
-        if (setEvent(MI_DISP_EVENT_FRAME_COMMIT, enable)) {
+        if (setEvent(kFrameCommitEvent, enable)) {
             mFrameEvents = enable;
         } else if (enable) {
             LOG(ERROR) << "kernel without MI_DISP_EVENT_FRAME_COMMIT: content is only sampled "
@@ -173,7 +180,7 @@ class FrameTrigger {
                 setFrameEvents(powerMode == MI_DISP_POWER_ON);
                 break;
             }
-            case MI_DISP_EVENT_FRAME_COMMIT:
+            case kFrameCommitEvent:
                 if (mFrameEvents) {
                     requestSample();
                 }
