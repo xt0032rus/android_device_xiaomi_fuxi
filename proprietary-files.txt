@@ -1188,6 +1188,11 @@ odm/etc/sensors/config/tcs3408.json
 vendor/etc/sensors/config/chre_dynamic_sensors.json
 vendor/etc/sensors/sns_reg_config
 
+# Sensors (Light compensation)
+odm/lib64/hw/vendor.xiaomi.sensor.citsensorservice@2.0-impl.so|6c285fb067f294afb248406bdadef4c96f4571c9|3630f9b6c6953e01e20d3edd19a93d9408f62327
+odm/lib64/libssccalapi@2.0.so|45d3e4426f45bcf32f2d2940bfe8cc952825a1b8
+vendor/lib64/libdisplayconfig.qti.so:odm/lib64/libdispconfig-xiaomi.so;FIX_SONAME|8945d753bd7dee9e922d91e50da74d8b7463c6be|3859e127f5e7f429c193f489b00b318ae1e6db6b
+
 # Thermal Engine (Config)
 odm/etc/setting.xml
 odm/etc/thermal-4k.conf

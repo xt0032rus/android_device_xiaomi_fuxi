@@ -1,0 +1,2 @@
+# Light sensor compensation
+/vendor/bin/als-compensation                                u:object_r:vendor_als_compensation_exec:s0

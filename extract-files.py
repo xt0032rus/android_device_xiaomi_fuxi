@@ -114,6 +114,8 @@ blob_fixups: blob_fixups_user_type = {
         'odm/lib64/libcom.xiaomi.mawutils.so',
     ): blob_fixup()
         .call(blob_fixup_graphic_buffer_size),
+    'odm/lib64/hw/vendor.xiaomi.sensor.citsensorservice@2.0-impl.so': blob_fixup()
+        .replace_needed('libdisplayconfig.qti.so', 'libdispconfig-xiaomi.so'),
 }
 
 module = ExtractUtilsModule(
