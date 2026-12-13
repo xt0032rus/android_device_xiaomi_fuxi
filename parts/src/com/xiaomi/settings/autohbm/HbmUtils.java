@@ -18,7 +18,6 @@ package org.lineageos.settings.autohbm;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.provider.Settings;
 import android.util.Log;
 
 import androidx.preference.PreferenceManager;
@@ -85,16 +84,6 @@ public final class HbmUtils {
         return FileUtils.writeLine(Constants.NODE_BRIGHTNESS, String.valueOf(value));
     }
 
-    public static boolean isAutoBrightnessEnabled(Context context) {
-        try {
-            return Settings.System.getInt(context.getContentResolver(),
-                    Settings.System.SCREEN_BRIGHTNESS_MODE)
-                    == Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC;
-        } catch (Settings.SettingNotFoundException e) {
-            return false;
-        }
-    }
-
     /**
      * Turns on HBM for the manual (quick settings) path and remembers the
      * brightness that was active before HBM was requested.
@@ -108,8 +97,6 @@ public final class HbmUtils {
         if (!isHbmEnabled()) {
             prefs.edit()
                     .putInt(Constants.KEY_HBM_SAVED_BRIGHTNESS, getBrightness())
-                    .putBoolean(Constants.KEY_HBM_SAVED_AUTO_BRIGHTNESS,
-                            isAutoBrightnessEnabled(context))
                     .apply();
         }
         prefs.edit().putBoolean(Constants.KEY_HBM_MANUAL, true).apply();
@@ -120,21 +107,24 @@ public final class HbmUtils {
     }
 
     /**
-     * Turns off the manual HBM path and restores the previous brightness unless
-     * automatic brightness is enabled.
+     * Turns off the manual HBM path and restores the previous brightness. The
+     * framework only writes the backlight when its own brightness changes, so
+     * leaving the panel at the HBM level would keep it there with automatic
+     * brightness enabled. If the framework already wrote a new value while HBM
+     * was forced, keep that value instead of the stale saved one.
      */
     public static void disableManual(Context context) {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         int savedBrightness = prefs.getInt(Constants.KEY_HBM_SAVED_BRIGHTNESS, -1);
-        boolean savedAutoBrightness = prefs.getBoolean(
-                Constants.KEY_HBM_SAVED_AUTO_BRIGHTNESS, false);
 
         // Only restore the saved panel brightness if manual HBM was actually
         // active. A stale saved value must not overwrite the user's current
         // brightness when switching to automatic HBM.
         if (isHbmEnabled()) {
+            int currentBrightness = getBrightness();
+            int maxBrightness = getMaxBrightness();
             setHbmEnabled(false);
-            if (!savedAutoBrightness && savedBrightness >= 0) {
+            if (currentBrightness >= maxBrightness && savedBrightness >= 0) {
                 setBrightness(savedBrightness);
             }
         }
@@ -142,7 +132,6 @@ public final class HbmUtils {
         prefs.edit()
                 .putBoolean(Constants.KEY_HBM_MANUAL, false)
                 .remove(Constants.KEY_HBM_SAVED_BRIGHTNESS)
-                .remove(Constants.KEY_HBM_SAVED_AUTO_BRIGHTNESS)
                 .apply();
     }
 

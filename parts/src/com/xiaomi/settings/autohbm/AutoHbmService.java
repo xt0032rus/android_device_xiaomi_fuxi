@@ -43,11 +43,11 @@ public class AutoHbmService extends Service {
 
     private SensorManager mSensorManager;
     private Sensor mLightSensor;
+    private KeyguardManager mKeyguardManager;
     private SharedPreferences mSharedPrefs;
     private boolean mAutoHbmActive;
     private boolean mSensorRegistered;
     private int mLastManualBrightness = FALLBACK_BRIGHTNESS;
-    private boolean mIsAutoBrightnessEnabled;
 
     private void activateLightSensorRead() {
         if (mSensorRegistered || mSensorManager == null || mLightSensor == null) {
@@ -77,11 +77,11 @@ public class AutoHbmService extends Service {
         FileUtils.writeLine(Constants.NODE_BRIGHTNESS, String.valueOf(brightness));
     }
 
+    /*
+     * The framework only writes the backlight when its own brightness changes,
+     * so put back the value it had set in both manual and automatic mode.
+     */
     private void restoreBrightness() {
-        if (mIsAutoBrightnessEnabled) {
-            // Auto-brightness will handle the adjustment.
-            return;
-        }
         setBrightnessDirectly(mLastManualBrightness > 0
                 ? mLastManualBrightness : FALLBACK_BRIGHTNESS);
     }
@@ -103,8 +103,8 @@ public class AutoHbmService extends Service {
                 return;
             }
             float lux = event.values[0];
-            KeyguardManager km = (KeyguardManager) getSystemService(KEYGUARD_SERVICE);
-            boolean keyguardShowing = km != null && km.inKeyguardRestrictedInputMode();
+            boolean keyguardShowing = mKeyguardManager != null
+                    && mKeyguardManager.isKeyguardLocked();
             int luxThreshold = mSharedPrefs.getInt(Constants.KEY_AUTO_HBM_THRESHOLD,
                     Constants.AUTO_HBM_DEFAULT_THRESHOLD);
             int exitThreshold = getExitThreshold(luxThreshold);
@@ -120,6 +120,14 @@ public class AutoHbmService extends Service {
                 // the light crosses the exit level, not when HBM was enabled.
                 if (lux > exitThreshold) {
                     mBelowExitThresholdTime = 0;
+                    // The framework may have written a new brightness while
+                    // HBM was forced. Re-arm from that value instead of
+                    // leaving the panel at the framework level.
+                    if (lux > luxThreshold && !HbmUtils.isHbmEnabled()) {
+                        saveCurrentBrightness();
+                        HbmUtils.setHbmEnabled(true);
+                        setBrightnessDirectly(HbmUtils.getMaxBrightness());
+                    }
                     return;
                 }
                 if (mBelowExitThresholdTime == 0) {
@@ -163,7 +171,6 @@ public class AutoHbmService extends Service {
         if (mLastManualBrightness <= 0) {
             mLastManualBrightness = FALLBACK_BRIGHTNESS;
         }
-        mIsAutoBrightnessEnabled = HbmUtils.isAutoBrightnessEnabled(this);
     }
 
     private final BroadcastReceiver mScreenStateReceiver = new BroadcastReceiver() {
@@ -182,6 +189,7 @@ public class AutoHbmService extends Service {
         super.onCreate();
 
         mSharedPrefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+        mKeyguardManager = getSystemService(KeyguardManager.class);
         mSensorManager = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
         if (mSensorManager != null) {
             mLightSensor = mSensorManager.getDefaultSensor(Sensor.TYPE_LIGHT);

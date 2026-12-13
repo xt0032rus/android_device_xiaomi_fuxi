@@ -30,7 +30,6 @@ public final class Constants {
     public static final String KEY_AUTO_HBM_DISABLE_TIME = "auto_hbm_disable_time";
     public static final String KEY_CURRENT_LUX_LEVEL = "current_lux_level";
     public static final String KEY_HBM_SAVED_BRIGHTNESS = "hbm_saved_brightness";
-    public static final String KEY_HBM_SAVED_AUTO_BRIGHTNESS = "hbm_saved_auto_brightness";
 
     public static final String NODE_DISP_PARAM =
             "/sys/class/mi_display/disp-DSI-0/disp_param";
