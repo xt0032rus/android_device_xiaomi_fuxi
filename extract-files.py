@@ -28,6 +28,12 @@ from extract_utils.utils import (
     run_cmd,
 )
 
+from camera_fixups import (
+    CAMX_OPEN_FAIL_EXEC_END,
+    CAMX_OPEN_FAIL_PATCHES,
+    blob_fixup_elf_patch,
+)
+
 namespace_imports = [
     'device/xiaomi/sm8550-common',
     'hardware/qcom-caf/sm8550',
@@ -105,6 +111,9 @@ blob_fixups: blob_fixups_user_type = {
         'odm/lib64/libxmi_high_dynamic_range_cdsp.so',
     ): blob_fixup()
         .strip_debug_sections(),
+    'odm/lib64/hw/camera.qcom.so': blob_fixup()
+        .call(blob_fixup_elf_patch, CAMX_OPEN_FAIL_PATCHES,
+              CAMX_OPEN_FAIL_EXEC_END),
     'odm/lib64/hw/camera.xiaomi.so': blob_fixup()
         .add_needed('libprocessgroup_shim.so')
         .replace_needed('libui.so', 'libui-v34.so'),
