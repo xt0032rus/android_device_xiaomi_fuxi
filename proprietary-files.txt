@@ -1260,16 +1260,21 @@ odm/firmware/2_tick_P_RTP.bin:vendor/etc/vibrator/effect_2.bin
 odm/firmware/3_thud_P_RTP.bin:vendor/etc/vibrator/effect_3.bin
 odm/firmware/4_pop_P_RTP.bin:vendor/etc/vibrator/effect_4.bin
 odm/firmware/5_heavyClick_P_RTP.bin:vendor/etc/vibrator/effect_5.bin
+odm/firmware/6_ringTone1_P_RTP.bin:vendor/etc/vibrator/effect_6.bin
+odm/firmware/7_ringTone2_P_RTP.bin:vendor/etc/vibrator/effect_7.bin
+odm/firmware/8_ringTone3_P_RTP.bin:vendor/etc/vibrator/effect_8.bin
+odm/firmware/9_ringTone4_P_RTP.bin:vendor/etc/vibrator/effect_9.bin
+odm/firmware/2_tick_P_RTP.bin:vendor/etc/vibrator/effect_21.bin
 
 # Vibrator primitives (CompositePrimitive). Separate bank from the effects
 # above: the same index means a different thing in each. Pick by what the
 # effect does, not by matching the source file number.
-odm/firmware/0_click_P_RTP.bin:vendor/etc/vibrator/primitive_effect_0.bin
-odm/firmware/1_doubelClick_P_RTP.bin:vendor/etc/vibrator/primitive_effect_1.bin
-odm/firmware/2_tick_P_RTP.bin:vendor/etc/vibrator/primitive_effect_2.bin
-odm/firmware/3_thud_P_RTP.bin:vendor/etc/vibrator/primitive_effect_3.bin
-odm/firmware/4_pop_P_RTP.bin:vendor/etc/vibrator/primitive_effect_4.bin
+odm/firmware/10_ringTone4_RTP.bin:vendor/etc/vibrator/primitive_effect_0.bin
+odm/firmware/0_click_P_RTP.bin:vendor/etc/vibrator/primitive_effect_1.bin
+odm/firmware/3_thud_P_RTP.bin:vendor/etc/vibrator/primitive_effect_2.bin
+odm/firmware/4_pop_P_RTP.bin:vendor/etc/vibrator/primitive_effect_3.bin
+odm/firmware/91_newIconFolder_P_RTP.bin:vendor/etc/vibrator/primitive_effect_4.bin
 odm/firmware/5_heavyClick_P_RTP.bin:vendor/etc/vibrator/primitive_effect_5.bin
 odm/firmware/162_GestureBackPull_P_RTP.bin:vendor/etc/vibrator/primitive_effect_6.bin
-odm/firmware/91_newIconFolder_P_RTP.bin:vendor/etc/vibrator/primitive_effect_7.bin
+odm/firmware/2_tick_P_RTP.bin:vendor/etc/vibrator/primitive_effect_7.bin
 odm/firmware/92_notificationRemove_P_RTP.bin:vendor/etc/vibrator/primitive_effect_8.bin
