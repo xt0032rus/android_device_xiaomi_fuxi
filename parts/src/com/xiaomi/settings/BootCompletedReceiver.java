@@ -10,7 +10,10 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.hardware.display.DisplayManager;
 import android.util.Log;
+import android.view.Display;
+import android.view.Display.HdrCapabilities;
 
 import androidx.preference.PreferenceManager;
 
@@ -45,6 +48,20 @@ public class BootCompletedReceiver extends BroadcastReceiver {
             AutoHbmService.update(context);
         } catch (Exception e) {
             Log.e(TAG, "Failed to restore Auto HBM state", e);
+        }
+
+        // The panel supports Dolby Vision, but the display HAL only reports
+        // HDR10, HLG and HDR10+.
+        try {
+            DisplayManager displayManager = context.getSystemService(DisplayManager.class);
+            if (displayManager != null) {
+                displayManager.overrideHdrTypes(Display.DEFAULT_DISPLAY,
+                        new int[] {HdrCapabilities.HDR_TYPE_DOLBY_VISION,
+                                HdrCapabilities.HDR_TYPE_HDR10, HdrCapabilities.HDR_TYPE_HLG,
+                                HdrCapabilities.HDR_TYPE_HDR10_PLUS});
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to override HDR types", e);
         }
     }
 }
