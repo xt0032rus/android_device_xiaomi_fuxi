@@ -87,6 +87,15 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .regex_replace('xml=version', 'xml version'),
     (
+        'odm/etc/camera/sceneDetection.xml',
+        'odm/etc/camera/xiaomiSceneDetection.xml',
+    ): blob_fixup()
+        .regex_replace(
+            r'(<dxo_nightview_3 feature="tele" enable="true">\s*'
+            r'<dxo_nightview_extreme_dark_lux>)(?:405|410)(\.0|)(<)',
+            r'\g<1>375\g<2>\g<3>',
+        ),
+    (
         'odm/etc/camera/mihal_overlap/overlap_config.json',
         'odm/etc/camera/mihal_overlap/proj_overlap_config.json'
     ): blob_fixup()
